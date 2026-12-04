@@ -1,0 +1,24 @@
+{
+    "schema":  1,
+    "generated_at":  "2026-12-04T12:19:14+08:00",
+    "notes":  "灵犀中枢产品页上线；桌面端 1.20261204.1159，框架 1.4.0，脚本 2026.12.04.1",
+    "framework":  {
+                      "version":  "1.4.0",
+                      "python_tag":  "cp312",
+                      "url":  "framework/sma_autoui-1.4.0-cp312-cp312-win_amd64.whl",
+                      "sha256":  "dd5f26c699e7625ec6774670b803ecfa7701a611700dc04f8ab6c8525123f48b",
+                      "size":  25123820
+                  },
+    "scripts":  {
+                    "version":  "2026.12.04.1",
+                    "url":  "scripts/scripts-2026.12.04.1.zip",
+                    "sha256":  "872793532d37bfa79bc069e0efc2c37a8726ab06f0cf4d505b1807005c5bcff9",
+                    "size":  452413
+                },
+    "studio":  {
+                   "version":  "1.20261204.1159",
+                   "url":  "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261204.1159/LingxiStudio-Setup.exe",
+                   "sha256":  "4bf7b8b1245d0e5e3a529aa72b97db79cb8bebac97e8b477975751fb92310896",
+                   "size":  792042378
+               }
+}
