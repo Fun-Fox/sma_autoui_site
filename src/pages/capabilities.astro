@@ -1,0 +1,268 @@
+---
+import data from "../data/capabilities.json";
+const { skills, tools, scripts, stats } = data;
+const RISK: Record<string, string> = { low: "低风险", medium: "中风险", high: "高风险" };
+const riskClass: Record<string, string> = { low: "risk-low", medium: "risk-mid", high: "risk-high" };
+const platformNames = stats.platformList.map((p) => p.name);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>能力清单 — 灵犀中枢</title>
+    <meta name="description" content="灵犀助手能力清单：助手工具、六大技能与全部可调用脚本，覆盖设备、任务、脚本、素材与内容运营。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+
+  <body>
+    <header class="nav">
+      <div class="container nav-inner">
+        <a class="brand" href="/" aria-label="灵犀中枢首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M6 5h3.2v11.2H17V19H6z" fill="currentColor"></path>
+              <circle cx="17" cy="7" r="2.2" fill="currentColor" opacity=".65"></circle>
+            </svg>
+          </span>
+          <span class="brand-text"><b>灵犀中枢</b><i>CROSS-DEVICE OPS HUB</i></span>
+        </a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="/#skills">六大技能</a>
+          <a href="/capabilities" aria-current="page">能力清单</a>
+          <a href="/docs">文档</a>
+          <a href="/#download">下载</a>
+        </nav>
+        <a class="btn small" href="/#download">下载</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <span class="eyebrow"><span class="pulse"></span>ASSISTANT CAPABILITIES</span>
+          <h1>灵犀助手，<span class="grad">能做什么</span></h1>
+          <p class="lead">
+            把一句话拆成设备、脚本与素材的具体动作。查询类能力随时可用，写操作一律先确认再执行。
+          </p>
+          <div class="stats">
+            <div><b>{stats.tools}</b><span>助手工具</span></div>
+            <div><b>{stats.skills}</b><span>场景技能</span></div>
+            <div><b>{stats.scripts}</b><span>可调用脚本</span></div>
+            <div><b>{stats.platforms}</b><span>覆盖平台</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">工具</span>
+            <h2>助手可以直接调用的能力</h2>
+            <p>读操作直接执行；写操作生成待确认卡片，由你点击确认后才真正运行。</p>
+          </div>
+          <div class="tool-grid">
+            {tools.map((tool) => (
+              <article class="tool">
+                <div class="tool-head">
+                  <code>{tool.name}</code>
+                  <span class:list={["mode", tool.mode.startsWith("写") ? "mode-write" : "mode-read"]}>{tool.mode}</span>
+                </div>
+                <p>{tool.description}</p>
+                <span class="tool-group">{tool.group}</span>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section soft">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">技能</span>
+            <h2>六大技能，固定路径推进</h2>
+            <p>选定技能后，助手沿同一条步骤链推进，交付物明确。</p>
+          </div>
+          <div class="skill-grid">
+            {skills.map((skill, index) => (
+              <article class="skill">
+                <span class="skill-no">0{index + 1}</span>
+                <h3>{skill.name}</h3>
+                <p>{skill.description}</p>
+                <span class="skill-flow">{skill.steps.join(" → ")}</span>
+                <div class="skill-meta">
+                  <span>交付：{skill.deliverable}</span>
+                  <b>{skill.count} 个脚本</b>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">脚本库</span>
+            <h2>全部可调用脚本</h2>
+            <p>共 {stats.scripts} 个脚本，按技能分组。展开可查看平台与风险等级。</p>
+          </div>
+          <div class="script-groups">
+            {skills.map((skill, index) => (
+              <details class="script-group" open={index === 0}>
+                <summary>
+                  <span>{skill.name}</span>
+                  <em>{scripts.filter((s) => s.skill === skill.id).length} 个</em>
+                </summary>
+                <table>
+                  <thead>
+                    <tr><th>脚本</th><th>平台</th><th>用途</th><th>风险</th></tr>
+                  </thead>
+                  <tbody>
+                    {scripts.filter((s) => s.skill === skill.id).map((s) => (
+                      <tr>
+                        <td><code>{s.name}</code></td>
+                        <td>{s.platform}</td>
+                        <td>{s.title}</td>
+                        <td><span class:list={["risk", riskClass[s.risk]]}>{RISK[s.risk]}</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section soft">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">平台覆盖</span>
+            <h2>国内与海外，同一套调度</h2>
+          </div>
+          <ul class="platforms">
+            {stats.platformList.map((p) => (
+              <li><b>{p.name}</b><span>{p.count}</span></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>灵犀中枢 · Lingxi Hub</span>
+        <nav class="footer-links">
+          <a href="/">首页</a>
+          <a href="/docs">文档</a>
+          <a href="https://github.com/Fun-Fox/sma_autoui_site/issues" target="_blank" rel="noopener">反馈</a>
+        </nav>
+        <p class="copyright">© 2026 灵犀中枢</p>
+      </div>
+    </footer>
+
+    <style is:global>
+      :root {
+        --bg: #f7f8fa; --panel: #fff; --ink: #0f1115; --muted: #5d6673;
+        --line: #e6e8ee; --brand: #4f46e5; --brand-2: #8b5cf6;
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); line-height: 1.6;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+      a { color: inherit; text-decoration: none; }
+      .container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+      .nav { position: sticky; top: 0; z-index: 50; background: rgba(247,248,250,.86);
+        backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid rgba(230,232,238,.7); }
+      .nav-inner { display: flex; align-items: center; gap: 28px; height: 68px; }
+      .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; }
+      .brand-mark { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
+        color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+      .brand-mark svg { width: 22px; height: 22px; }
+      .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+      .brand-text b { font-size: 15px; }
+      .brand-text i { font-style: normal; font-size: 9.5px; color: var(--muted); letter-spacing: .08em; }
+      .nav-links { display: flex; gap: 20px; margin-left: auto; font-size: 13.5px; color: var(--muted); }
+      .nav-links a:hover, .nav-links a[aria-current] { color: var(--ink); }
+      .btn { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 18px;
+        border-radius: 11px; font-size: 14px; font-weight: 600; }
+      .btn.small { height: 36px; padding: 0 16px; font-size: 13px; color: #fff; background: var(--ink); }
+      .hero { padding: 72px 0 44px; background:
+        radial-gradient(900px 420px at 80% -10%, rgba(139,92,246,.12), transparent 70%),
+        radial-gradient(700px 380px at 8% 0%, rgba(79,70,229,.08), transparent 70%); }
+      .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+        background: #fff; border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+      .pulse { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.16); }
+      .hero h1 { margin: 20px 0 16px; font-size: clamp(32px, 4vw, 46px); line-height: 1.16; letter-spacing: -.03em; }
+      .grad { background: linear-gradient(120deg, #4f46e5, #8b5cf6 55%, #d946ef);
+        -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .lead { margin: 0; max-width: 62ch; color: var(--muted); font-size: 15.5px; }
+      .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
+      .stats div { padding: 18px 20px; background: #fff; border: 1px solid var(--line); border-radius: 14px; }
+      .stats b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; }
+      .stats span { font-size: 12.5px; color: var(--muted); }
+      .section { padding: 76px 0; }
+      .section.soft { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .section-head { max-width: 640px; margin-bottom: 34px; }
+      .kicker { font-size: 12px; font-weight: 650; letter-spacing: .12em; color: var(--brand); text-transform: uppercase; }
+      .section-head h2 { margin: 10px 0 8px; font-size: clamp(24px, 2.8vw, 32px); letter-spacing: -.02em; }
+      .section-head p { margin: 0; color: var(--muted); font-size: 14.5px; }
+      .tool-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .tool { display: flex; flex-direction: column; gap: 8px; padding: 18px; background: #fff;
+        border: 1px solid var(--line); border-radius: 14px; }
+      .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+      .tool-head code { font-size: 12.5px; font-weight: 600; color: var(--brand); }
+      .mode { flex: none; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600; }
+      .mode-read { color: #15803d; background: #ecfdf3; }
+      .mode-write { color: #b45309; background: #fffbeb; }
+      .tool p { margin: 0; color: var(--muted); font-size: 13px; }
+      .tool-group { margin-top: auto; font-size: 11.5px; color: #98a1ae; }
+      .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .skill { padding: 24px 22px; background: #fbfbfd; border: 1px solid var(--line); border-radius: 16px; }
+      .skill-no { display: inline-block; padding: 3px 8px; border-radius: 7px; background: #eef2ff;
+        color: var(--brand); font-size: 11px; font-weight: 700; }
+      .skill h3 { margin: 12px 0 6px; font-size: 18px; }
+      .skill p { margin: 0 0 12px; color: var(--muted); font-size: 13px; }
+      .skill-flow { display: block; padding: 7px 10px; border-radius: 8px; background: #f3f4ff;
+        border: 1px solid #e4e7fd; color: #7c86f8; font-size: 11.5px; }
+      .skill-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        margin-top: 12px; color: #8a93a1; font-size: 11.5px; }
+      .skill-meta b { color: var(--ink); font-weight: 600; }
+      .script-groups { display: flex; flex-direction: column; gap: 12px; }
+      .script-group { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+      .script-group summary { display: flex; align-items: center; justify-content: space-between;
+        padding: 16px 20px; cursor: pointer; font-weight: 600; font-size: 14.5px; list-style: none; }
+      .script-group summary::-webkit-details-marker { display: none; }
+      .script-group summary em { font-style: normal; color: var(--muted); font-size: 12px; font-weight: 500; }
+      .script-group table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+      .script-group th, .script-group td { padding: 10px 20px; text-align: left; border-top: 1px solid var(--line); }
+      .script-group th { color: #8a93a1; font-weight: 500; font-size: 11.5px; background: #fbfbfd; }
+      .script-group td:first-child { white-space: nowrap; }
+      .script-group td code { color: #333a45; }
+      .risk { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; white-space: nowrap; }
+      .risk-low { color: #15803d; background: #ecfdf3; }
+      .risk-mid { color: #b45309; background: #fffbeb; }
+      .risk-high { color: #b91c1c; background: #fef2f2; }
+      .platforms { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+      .platforms li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+        background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+      .platforms li span { color: var(--muted); font-size: 11.5px; }
+      .footer { padding: 34px 0 44px; background: #fff; border-top: 1px solid var(--line); }
+      .footer-inner { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+      .footer-links { display: flex; gap: 20px; margin-left: auto; font-weight: 400; font-size: 12.5px; color: var(--muted); }
+      .copyright { margin: 0; width: 100%; font-size: 11.5px; color: #9aa3b2; }
+      @media (max-width: 980px) {
+        .tool-grid, .skill-grid { grid-template-columns: repeat(2, 1fr); }
+        .stats { grid-template-columns: repeat(2, 1fr); }
+        .nav-links { display: none; }
+      }
+      @media (max-width: 640px) {
+        .tool-grid, .skill-grid { grid-template-columns: 1fr; }
+        .script-group { overflow-x: auto; }
+        .script-group table { min-width: 640px; }
+      }
+    </style>
+  </body>
+</html>
