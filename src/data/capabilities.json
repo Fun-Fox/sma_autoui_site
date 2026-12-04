@@ -176,6 +176,18 @@
       "group": "素材",
       "description": "把素材复制进工作区，供发布脚本使用",
       "mode": "写"
+    },
+    {
+      "name": "search_knowledge",
+      "group": "知识中心",
+      "description": "搜索 Wiki、资料、经验与长期记忆",
+      "mode": "读"
+    },
+    {
+      "name": "list_solutions",
+      "group": "方案中心",
+      "description": "查看可复用方案与关联技能/脚本",
+      "mode": "读"
     }
   ],
   "scripts": [
@@ -1859,7 +1871,7 @@
     "scripts": 77,
     "platforms": 14,
     "skills": 6,
-    "tools": 15,
+    "tools": 17,
     "platformList": [
       {
         "name": "TikTok",
