@@ -1,9 +1,6 @@
 ---
 import data from "../data/capabilities.json";
 const { skills, tools, scripts, stats } = data;
-const RISK: Record<string, string> = { low: "低风险", medium: "中风险", high: "高风险" };
-const riskClass: Record<string, string> = { low: "risk-low", medium: "risk-mid", high: "risk-high" };
-const platformNames = stats.platformList.map((p) => p.name);
 ---
 
 <!doctype html>
@@ -109,7 +106,7 @@ const platformNames = stats.platformList.map((p) => p.name);
           <div class="section-head">
             <span class="kicker">脚本库</span>
             <h2>全部可调用脚本</h2>
-            <p>共 {stats.scripts} 个脚本，按技能分组。展开可查看平台与风险等级。</p>
+            <p>共 {stats.scripts} 个脚本，按技能分组，展开可查看平台与用途。</p>
           </div>
           <div class="script-groups">
             {skills.map((skill, index) => (
@@ -120,7 +117,7 @@ const platformNames = stats.platformList.map((p) => p.name);
                 </summary>
                 <table>
                   <thead>
-                    <tr><th>脚本</th><th>平台</th><th>用途</th><th>风险</th></tr>
+                    <tr><th>脚本</th><th>平台</th><th>用途</th></tr>
                   </thead>
                   <tbody>
                     {scripts.filter((s) => s.skill === skill.id).map((s) => (
@@ -128,7 +125,6 @@ const platformNames = stats.platformList.map((p) => p.name);
                         <td><code>{s.name}</code></td>
                         <td>{s.platform}</td>
                         <td>{s.title}</td>
-                        <td><span class:list={["risk", riskClass[s.risk]]}>{RISK[s.risk]}</span></td>
                       </tr>
                     ))}
                   </tbody>
@@ -244,10 +240,6 @@ const platformNames = stats.platformList.map((p) => p.name);
       .script-group th { color: #8a93a1; font-weight: 500; font-size: 11.5px; background: #fbfbfd; }
       .script-group td:first-child { white-space: nowrap; }
       .script-group td code { color: #333a45; }
-      .risk { padding: 2px 8px; border-radius: 999px; font-size: 10.5px; white-space: nowrap; }
-      .risk-low { color: #15803d; background: #ecfdf3; }
-      .risk-mid { color: #b45309; background: #fffbeb; }
-      .risk-high { color: #b91c1c; background: #fef2f2; }
       .platforms { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
       .platforms li { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
         background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
