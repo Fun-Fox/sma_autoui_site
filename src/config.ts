@@ -1,31 +1,31 @@
 /**
- * 产品页配置：发布仓库、下载兜底地址与文案里的版本信息。
- * 正式发布后只需改这里，或让页面运行时从 manifest.json 覆盖。
+ * 浜у搧椤甸厤缃細鍙戝竷浠撳簱銆佷笅杞藉厹搴曞湴鍧€涓庢枃妗堥噷鐨勭増鏈俊鎭€?
+ * 姝ｅ紡鍙戝竷鍚庡彧闇€鏀硅繖閲岋紝鎴栬椤甸潰杩愯鏃朵粠 manifest.json 瑕嗙洊銆?
  */
 export const siteConfig = {
-  name: "灵犀中枢",
+  name: "鐏电妧涓灑",
   nameEn: "Lingxi Hub",
 
-  // 站点同源的发布清单（由 public/release 提供，客户端更新源也可用这个地址）
+  // 绔欑偣鍚屾簮鐨勫彂甯冩竻鍗曪紙鐢?public/release 鎻愪緵锛屽鎴风鏇存柊婧愪篃鍙敤杩欎釜鍦板潃锛?
   manifestUrl: "/release/manifest.json",
 
-  // 读不到清单时的兜底下载地址：安装包体积大，放在 GitHub Release
+  // 璇讳笉鍒版竻鍗曟椂鐨勫厹搴曚笅杞藉湴鍧€锛氬畨瑁呭寘浣撶Н澶э紝鏀惧湪 GitHub Release
   downloadUrl:
-    "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261204.1159/LingxiStudio-Setup.exe",
+    "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261204.1309/LingxiStudio-Setup.exe",
 
   docsUrl: "https://gitee.com/callfans/sma_autoui/tree/master/docs",
   repoUrl: "https://gitee.com/callfans/sma_autoui",
   feedbackUrl: "https://gitee.com/callfans/sma_autoui/issues",
 
-  // 兜底版本信息，页面加载后会尝试用 manifest.json 覆盖
-  version: "1.20261204.1159",
+  // 鍏滃簳鐗堟湰淇℃伅锛岄〉闈㈠姞杞藉悗浼氬皾璇曠敤 manifest.json 瑕嗙洊
+  version: "1.20261204.1309",
   releaseDate: "2026-12-04",
   packageSize: 0,
   sha256: "",
 
   system: {
-    os: "Windows 10 / 11（64 位）",
-    memory: "8GB 及以上",
-    disk: "2GB 可用空间",
+    os: "Windows 10 / 11锛?4 浣嶏級",
+    memory: "8GB 鍙婁互涓?,
+    disk: "2GB 鍙敤绌洪棿",
   },
 };
