@@ -13,9 +13,7 @@ export const siteConfig = {
   downloadUrl:
     "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261204.1309/LingxiStudio-Setup.exe",
 
-  docsUrl: "https://gitee.com/callfans/sma_autoui/tree/master/docs",
-  repoUrl: "https://gitee.com/callfans/sma_autoui",
-  feedbackUrl: "https://gitee.com/callfans/sma_autoui/issues",
+  feedbackUrl: "https://github.com/Fun-Fox/sma_autoui_site/issues",
 
   // 兜底版本信息，页面加载后会尝试用 manifest.json 覆盖
   version: "1.20261204.1309",

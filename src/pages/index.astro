@@ -46,7 +46,6 @@ import { siteConfig as c } from "../config";
           <a href="#why">为什么是中枢</a>
           <a href="#scenes">场景</a>
           <a href="#download">下载</a>
-          <a href={c.docsUrl} target="_blank" rel="noopener">文档</a>
         </nav>
 
         <a class="btn small" href="#download">下载</a>
@@ -293,7 +292,7 @@ import { siteConfig as c } from "../config";
             </article>
             <article class="why">
               <h3>物理机 + 云手机</h3>
-              <p>只要能被 ADB 连接，物理手机、云手机和远程设备都进入同一设备池。</p>
+              <p>只要能连上手机，物理手机、云手机和远程设备都进入同一设备池。</p>
             </article>
             <article class="why">
               <h3>国内 + 海外</h3>
@@ -357,7 +356,7 @@ import { siteConfig as c } from "../config";
           <div class="section-head">
             <span class="kicker">下载</span>
             <h2>把中枢装到你的电脑上</h2>
-            <p>运行时、脚本引擎和浏览器内核都已内置，不需要另外配置环境。</p>
+            <p>运行环境、脚本与浏览器能力都已内置，安装即用，不需要另外配置环境。</p>
           </div>
 
           <div class="dl-card">
@@ -409,12 +408,12 @@ import { siteConfig as c } from "../config";
                 <li><span>系统</span><b>{c.system.os}</b></li>
                 <li><span>内存</span><b>{c.system.memory}</b></li>
                 <li><span>磁盘</span><b>{c.system.disk}</b></li>
-                <li><span>依赖</span><b>无需预装 Python / Node / Appium</b></li>
+                <li><span>环境</span><b>无需预装，一体化交付</b></li>
               </ul>
 
               <div class="other">
                 <h4>其他平台</h4>
-                <p>macOS / Linux 规划中，可先关注更新日志。</p>
+                <p>macOS / Linux 规划中，敬请关注后续版本。</p>
               </div>
 
               <a class="link" href="#faq">查看常见问题<span aria-hidden="true">→</span></a>
@@ -437,7 +436,7 @@ import { siteConfig as c } from "../config";
             </details>
             <details>
               <summary>云手机能用吗？</summary>
-              <p>只要云手机提供可连接的 ADB 入口，就能和物理手机一样进入设备池统一调度；目前没有针对特定云手机厂商做深度适配。</p>
+              <p>只要云手机能建立连接，就能和物理手机一样进入设备池统一调度；目前没有针对特定云手机厂商做深度适配。</p>
             </details>
             <details>
               <summary>养的号会被平台判定异常吗？</summary>
@@ -449,7 +448,7 @@ import { siteConfig as c } from "../config";
             </details>
             <details>
               <summary>为什么安装包比较大？</summary>
-              <p>内置 Python 运行时、Appium 服务与 Chromium 内核，安装后开箱即用，不需要再配环境。</p>
+              <p>安装包已内置全部运行组件，安装后开箱即用，不需要再配环境。</p>
             </details>
             <details>
               <summary>如何更新？</summary>
@@ -476,8 +475,6 @@ import { siteConfig as c } from "../config";
           <span>{c.name} · {c.nameEn}</span>
         </div>
         <nav class="footer-links" aria-label="页脚导航">
-          <a href={c.docsUrl} target="_blank" rel="noopener">文档</a>
-          <a href={c.repoUrl} target="_blank" rel="noopener">源码</a>
           <a href={c.feedbackUrl} target="_blank" rel="noopener">反馈</a>
         </nav>
         <p class="copyright">© 2026 {c.name}</p>
