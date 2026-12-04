@@ -1,7 +1,7 @@
 {
     "schema":  1,
-    "generated_at":  "2026-12-04T13:43:29+08:00",
-    "notes":  "桌面端 1.20261204.1309；框架 1.4.0；脚本 2026.12.04.4",
+    "generated_at":  "2026-12-04T13:45:35+08:00",
+    "notes":  "桌面端 1.20261204.1309；框架 1.4.0；脚本 2026.12.04.5",
     "framework":  {
                       "version":  "1.4.0",
                       "python_tag":  "cp312",
@@ -10,9 +10,9 @@
                       "size":  25123820
                   },
     "scripts":  {
-                    "version":  "2026.12.04.4",
-                    "url":  "scripts/scripts-2026.12.04.4.zip",
-                    "sha256":  "430b045363fb385ba18352a9926546746daef1aa12cdf0bbf646a17de7e5ac60",
+                    "version":  "2026.12.04.5",
+                    "url":  "scripts/scripts-2026.12.04.5.zip",
+                    "sha256":  "b66d3635f791348d3f32dd2974507c2d5721d86ad11a4f7cf558ead4226bc15e",
                     "size":  452413
                 },
     "studio":  {
