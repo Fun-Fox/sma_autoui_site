@@ -1,24 +1,24 @@
 {
     "schema":  1,
-    "generated_at":  "2026-12-05T04:51:14+08:00",
-    "notes":  "需求审核网关、灵犀助理 Agent、能力与技能分层文档、全链路测试记录",
+    "generated_at":  "2026-12-05T06:14:53+08:00",
+    "notes":  "桌面端 1.20261205.607；框架 1.5.0；脚本 2026.12.05.2",
     "framework":  {
                       "version":  "1.5.0",
                       "python_tag":  "cp312",
                       "url":  "framework/sma_autoui-1.5.0-cp312-cp312-win_amd64.whl",
-                      "sha256":  "21b5d794a16d70c0cfd4f83e8f7c19a11f8cf9b3fdfdbbe3a57f02f404da2aa7",
-                      "size":  25110307
+                      "sha256":  "c591d2d9d0a19649011090a9bf9444db565fde6d2bf9292ca7cca4e90ed9b46e",
+                      "size":  25611038
                   },
     "scripts":  {
-                    "version":  "2026.12.05.1",
-                    "url":  "scripts/scripts-2026.12.05.1.zip",
-                    "sha256":  "8fb5e0b9a40455552651f5bc12d06d47a04d7cc5baefe418243eac6628b0f8df",
+                    "version":  "2026.12.05.2",
+                    "url":  "scripts/scripts-2026.12.05.2.zip",
+                    "sha256":  "f246187c49ad952fc54b0104455bcd19c190eb484c9a8c47c03742a798057e16",
                     "size":  452413
                 },
     "studio":  {
-                   "version":  "1.20261205.442",
-                   "url":  "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261205.442/LingxiStudio-Setup.exe",
-                   "sha256":  "162d2bdc533be2b2464ad82b75c218fbd4aecf530141feeebfe60d2b13d90fd6",
-                   "size":  792986469
+                   "version":  "1.20261205.607",
+                   "url":  "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261205.607/LingxiStudio-Setup.exe",
+                   "sha256":  "0fe67f978ebd0992353761f7fdf3fe422d2dda49fab40fc9f8ccfd4807a02ba7",
+                   "size":  822215411
                }
 }
