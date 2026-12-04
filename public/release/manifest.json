@@ -1,24 +1,24 @@
 {
     "schema":  1,
-    "generated_at":  "2026-12-04T18:57:35+08:00",
-    "notes":  "桌面端 1.20261204.1849；框架 1.4.0；脚本 2026.12.04.7",
+    "generated_at":  "2026-12-05T04:51:14+08:00",
+    "notes":  "需求审核网关、灵犀助理 Agent、能力与技能分层文档、全链路测试记录",
     "framework":  {
-                      "version":  "1.4.0",
+                      "version":  "1.5.0",
                       "python_tag":  "cp312",
-                      "url":  "framework/sma_autoui-1.4.0-cp312-cp312-win_amd64.whl",
-                      "sha256":  "1fcd91d8ec4ea89266925f2ce7762ebfa02e1de499b89a8979008298d1cf9a42",
-                      "size":  25110222
+                      "url":  "framework/sma_autoui-1.5.0-cp312-cp312-win_amd64.whl",
+                      "sha256":  "21b5d794a16d70c0cfd4f83e8f7c19a11f8cf9b3fdfdbbe3a57f02f404da2aa7",
+                      "size":  25110307
                   },
     "scripts":  {
-                    "version":  "2026.12.04.7",
-                    "url":  "scripts/scripts-2026.12.04.7.zip",
-                    "sha256":  "639e269acc2e1455df3f30d68c42f0289ed9ae56a57d66184114af156c1c53d1",
+                    "version":  "2026.12.05.1",
+                    "url":  "scripts/scripts-2026.12.05.1.zip",
+                    "sha256":  "8fb5e0b9a40455552651f5bc12d06d47a04d7cc5baefe418243eac6628b0f8df",
                     "size":  452413
                 },
     "studio":  {
-                   "version":  "1.20261204.1849",
-                   "url":  "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261204.1849/LingxiStudio-Setup.exe",
-                   "sha256":  "0ca89ffe9725e13d96e3dfe8524aa18610d0efe0024502b8489d5341bf2be713",
-                   "size":  792242234
+                   "version":  "1.20261205.442",
+                   "url":  "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261205.442/LingxiStudio-Setup.exe",
+                   "sha256":  "162d2bdc533be2b2464ad82b75c218fbd4aecf530141feeebfe60d2b13d90fd6",
+                   "size":  792986469
                }
 }
