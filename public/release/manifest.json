@@ -1,7 +1,7 @@
 {
     "schema":  1,
-    "generated_at":  "2026-12-05T11:56:59+08:00",
-    "notes":  "桌面端 1.20261205.1149；框架 1.5.0；脚本 2026.12.05.6",
+    "generated_at":  "2026-12-05T15:16:05+08:00",
+    "notes":  "桌面端 1.20261205.1506；框架 1.5.0；脚本 2026.12.05.7",
     "framework":  {
                       "version":  "1.5.0",
                       "python_tag":  "cp312",
@@ -10,15 +10,15 @@
                       "size":  25611066
                   },
     "scripts":  {
-                    "version":  "2026.12.05.6",
-                    "url":  "scripts/scripts-2026.12.05.6.zip",
-                    "sha256":  "cd3e70843b7968be0741f6a4209cc8fd1e6f9add19a9e5951f3ca0bd80445f2a",
+                    "version":  "2026.12.05.7",
+                    "url":  "scripts/scripts-2026.12.05.7.zip",
+                    "sha256":  "aa224d2557f43aeeb7ee223182c62d0def84b0dcfb1e7dbf235de1be59724b05",
                     "size":  452413
                 },
     "studio":  {
-                   "version":  "1.20261205.1149",
-                   "url":  "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261205.1149/LingxiStudio-Setup.exe",
-                   "sha256":  "181c19f64b93c52d688a6eaa1147f4aa064fe97948bf94db6a3fe8de4271c32f",
-                   "size":  822274994
+                   "version":  "1.20261205.1506",
+                   "url":  "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261205.1506/LingxiStudio-Setup.exe",
+                   "sha256":  "3a48c32b63c374c8d9ca9a5f990995cf8dc940856e3602927462009c117a866c",
+                   "size":  822321013
                }
 }
