@@ -47,6 +47,7 @@ import { siteConfig as c } from "../config";
           <a href="/#scenes">场景</a>
           <a href="/vision">灵犀视界</a>
           <a href="/capabilities">能力清单</a>
+          <a href="/showcase">演示中心</a>
           <a href="/docs">文档</a>
           <a href="/#download">下载</a>
         </nav>
@@ -1096,7 +1097,7 @@ import { siteConfig as c } from "../config";
 
         .dl-card {
           display: grid;
-          grid-template-columns: 1.5fr 0.9fr;
+          grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr);
           gap: 20px;
           padding: 26px;
           border-radius: 22px;
@@ -1104,7 +1105,7 @@ import { siteConfig as c } from "../config";
           border: 1px solid var(--line);
           box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
         }
-        .dl-main { padding: 6px 10px 6px 4px; }
+        .dl-main { padding: 6px 10px 6px 4px; min-width: 0; }
         .dl-os { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
         .os-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px; background: #eef2ff; color: #4f46e5; }
         .os-icon svg { width: 24px; height: 24px; }
@@ -1119,8 +1120,9 @@ import { siteConfig as c } from "../config";
         .sha span { font-size: 10px; font-weight: 800; color: #94a3b8; letter-spacing: 0.08em; }
         .sha code { flex: 1; font-size: 11px; color: #475569; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .sha button { border: 1px solid #e2e8f0; background: #fff; border-radius: 6px; padding: 3px 8px; font-size: 11px; color: #475569; cursor: pointer; }
+        .sha code { min-width: 0; }
 
-        .dl-side { padding: 20px; border-radius: 16px; background: #0b0f18; color: #e2e8f0; }
+        .dl-side { padding: 20px; border-radius: 16px; background: #0b0f18; color: #e2e8f0; min-width: 0; }
         .dl-side h3 { margin: 0 0 14px; font-size: 14px; color: #fff; }
         .dl-side ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
         .dl-side li { display: flex; justify-content: space-between; gap: 14px; font-size: 11.5px; color: #94a3b8; border-bottom: 1px solid #1e2533; padding-bottom: 9px; }
@@ -1155,9 +1157,20 @@ import { siteConfig as c } from "../config";
           .orb-core span { font-size: 12px; }
           .orb-core b { font-size: 16px; }
           .work-grid, .code-grid { grid-template-columns: 1fr; }
-          .dl-card { grid-template-columns: 1fr; }
+          .dl-card { grid-template-columns: minmax(0, 1fr); }
           .scene-grid, .why-grid { grid-template-columns: 1fr; }
-          .nav-links { display: none; }
+          .nav-links {
+            display: flex;
+            order: 3;
+            width: 100%;
+            overflow-x: auto;
+            gap: 16px;
+            padding: 2px 0 8px;
+            scrollbar-width: none;
+          }
+          .nav-links::-webkit-scrollbar { display: none; }
+          .nav-links a { white-space: nowrap; }
+          .nav-inner { height: auto; min-height: 60px; flex-wrap: wrap; padding: 8px 0; gap: 10px; }
         }
 
         @media (max-width: 620px) {
