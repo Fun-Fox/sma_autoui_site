@@ -11,12 +11,12 @@ export const siteConfig = {
 
   // 读不到清单时的兜底下载地址：安装包体积大，放在 GitHub Release
   downloadUrl:
-    "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261207.308/LingxiStudio-Setup.exe",
+    "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261207.1008/LingxiStudio-Setup.exe",
 
   feedbackUrl: "https://github.com/Fun-Fox/sma_autoui_site/issues",
 
   // 兜底版本信息，页面加载后会尝试用 manifest.json 覆盖
-  version: "1.20261207.308",
+  version: "1.20261207.1008",
   releaseDate: "2026-12-07",
   packageSize: 0,
   sha256: "",

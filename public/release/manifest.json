@@ -1,7 +1,7 @@
 {
     "schema":  1,
-    "generated_at":  "2026-12-07T03:15:56+08:00",
-    "notes":  "桌面端 1.20261207.308；框架 1.5.0；脚本 2026.12.07.1",
+    "generated_at":  "2026-12-07T10:16:59+08:00",
+    "notes":  "新增 TRAE CLI / Claude CLI 助手引擎；修复左侧菜单滚动与独立服务启动",
     "framework":  {
                       "version":  "1.5.0",
                       "python_tag":  "cp312",
@@ -10,15 +10,15 @@
                       "size":  25615652
                   },
     "scripts":  {
-                    "version":  "2026.12.07.1",
-                    "url":  "scripts/scripts-2026.12.07.1.zip",
-                    "sha256":  "7326a9af3eaf699c7ac9afb52f51cd404e90cfdb8205f374feacd6aab6a427f2",
-                    "size":  455892
+                    "version":  "2026.12.07.2",
+                    "url":  "scripts/scripts-2026.12.07.2.zip",
+                    "sha256":  "a5c6b32bde5dff4d35e954c74d98562a23c2c1d0142e7e07d4daf47612957725",
+                    "size":  455913
                 },
     "studio":  {
-                   "version":  "1.20261207.308",
-                   "url":  "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261207.308/LingxiStudio-Setup.exe",
-                   "sha256":  "9cecc1c341b46e4d6a79c38265b8f36133069dcbbbab6751eaa8ff85f3ed32f7",
-                   "size":  834682272
+                   "version":  "1.20261207.1008",
+                   "url":  "https://github.com/Fun-Fox/sma_autoui_site/releases/download/v1.20261207.1008/LingxiStudio-Setup.exe",
+                   "sha256":  "a82c19c873fbc06e02efe0437b6975a14107179748bed77b2dc738005c7be2ad",
+                   "size":  834734779
                }
 }
