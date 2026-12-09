@@ -1,16 +1,16 @@
 {
   "schema": 2,
-  "generated_at": "2026-12-08T21:19:27+08:00",
-  "notes": "Click 1.20261208.2109 桌面端发布（Windows x64，安装期写入运行时）",
+  "generated_at": "2026-12-09T09:25:29+08:00",
+  "notes": "Click 1.20261209.920：移除 Playwright，安装包 491.5MB",
   "studio": {
-    "version": "1.20261208.2109",
+    "version": "1.20261209.920",
     "platforms": {
       "windows-x64": {
-        "version": "1.20261208.2109",
+        "version": "1.20261209.920",
         "file": "Windows 安装包",
         "url": "https://github.com/Fun-Fox/sma_autoui_site/releases",
-        "sha256": "efd083c2fe27ebf8b865aa585fce4a3c8778393eb66e3cdb0ccf8f4560ca1135",
-        "size": 558640935
+        "sha256": "3efba621e4086dff5765cc49b75a09fe3a039d182778472a8e8e50d8953f257a",
+        "size": 515330235
       }
     }
   }
