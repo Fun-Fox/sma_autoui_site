@@ -104,9 +104,9 @@ body {
   border-bottom: 1px solid var(--lx-line);
 }
 
-/* 内容区宽度与留白 */
+/* 内容区宽度与留白：首页隐藏侧栏后接近全宽，文档页仍保留目录 */
 .md-grid {
-  max-width: 1180px;
+  max-width: 1360px;
 }
 
 .md-content__inner {
